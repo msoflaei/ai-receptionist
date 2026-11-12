@@ -3,3 +3,4 @@ openai
 langchain
 langchain-ollama
 langgraph
+sentence-transformers
