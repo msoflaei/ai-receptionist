@@ -240,3 +240,82 @@ scored 0.13, so `MIN_SCORE` was set to 0.2, in between.
   sometimes wrong.
 - Giving the model real information reduced invented answers more than any
   prompt rule did.
+
+---
+
+## Stage 5: SMS agent
+
+The Stage 4 agent turned into a web server that receives SMS messages through
+a Twilio-compatible webhook, in `stage5_sms_agent/`. Each phone number gets its
+own conversation, and bookings now require the customer to reply YES, enforced
+in code.
+
+### How it works
+1. Twilio sends each incoming SMS to the `/sms` endpoint (FastAPI) as form
+   data with `From` (the sender's number) and `Body` (the message).
+2. `handle_message` first checks whether the customer has a pending booking.
+   "YES" confirms it and "NO" cancels it, both handled in code without the model.
+3. Any other message goes to the agent, with the phone number as the
+   `thread_id`, so each customer has separate memory.
+4. The reply is returned as TwiML, the XML format Twilio expects.
+
+- The webhook was tested by simulating Twilio's requests with curl:
+curl -X POST http://localhost:8000/sms
+--data-urlencode “From=+15145550001”
+--data-urlencode “Body=What time do you close?”
+
+`agent.py` can also be run on its own to chat in the terminal as a test phone number.
+
+### Safety design: confirmation and grounding
+- **Bookings need a YES, checked in code.** `book_table` no longer saves
+  anything; it creates a pending booking. Only a reply of exactly "YES" saves
+  it, and this check runs before the model is involved, so the model cannot
+  skip it. This fixes the Stage 3 bug where the agent made a booking from an
+  unrelated question.
+- **The confirmation message is written by code.** The model first wrote
+  "Table booked... reply YES to confirm", which contradicts itself. Now the
+  code builds the message from the exact data that will be saved.
+- **Hidden customer context.** The phone number reaches the tools through
+  LangChain's `ToolRuntime` context, which the model cannot see or change, so
+  it cannot put a booking under another customer's number.
+- **Grounding check on the name.** When a new number sent only "YES", the
+  model invented a whole booking for "John Doe" on Friday at 20:00. The
+  confirmation step stopped it from being saved, but a customer could reply
+  YES without reading. `book_table` now checks that the name appears in
+  something the customer actually typed. Only the name is checked, because
+  days and times are often reformatted legitimately ("8pm" becomes "20:00").
+
+### Test results (Llama 3.2 3B via Ollama)
+| Test | Result |
+|------|--------|
+| Booking with all details, then YES | Confirmed in code, without calling the model. |
+| YES from a different number | Not confirmed: each number has its own pending bookings and memory. |
+| YES from a brand-new number | Model tried to invent a booking ("John Doe"); after adding the grounding check, no booking was prepared. |
+| Booking with missing details over several messages | Validation caught missing fields, and the booking completed once all details were given. |
+| Reply "no" to a pending booking | Cancelled in code with a clear message (originally the "no" went to the model and produced a confusing reply about delivery). |
+| "What time do you close?" | Answered from the FAQ, with no unwanted booking. |
+
+### Open issues
+- **Wrong tool for bookings:** "Book me a table for Friday" often goes to
+  `search_faq` first, even after clarifying the tool descriptions.
+- **Forgetting details:** the model sometimes drops details the customer gave
+  in an earlier message (for example, the day).
+- **Memory mismatch:** when code replaces or handles a reply (the confirmation
+  message, YES and NO), the agent's memory does not record it, so what the
+  agent remembers can differ from what the customer saw.
+- **Awkward replies to messages with no context,** such as a lone "YES" from
+  a new number.
+- **Not connected to a real phone number:** the Twilio connection was tested
+  with simulated requests rather than a live number.
+
+### What I learned
+- A webhook turns the agent into a service that other systems can call.
+- Each channel needs its own prompt rules: SMS replies must be short and plain text.
+- Any action with real consequences should be confirmed by the customer, and
+  that confirmation must be checked in code, not by the model.
+- Information the model must not control (like who the customer is) should
+  come from the server through hidden context.
+- Grounding checks catch values the model invents, but they must be designed
+  carefully so they do not reject legitimate inputs.
+- Testing each layer separately (agent in the terminal, then the server with
+  curl) made it easy to find where each problem came from.

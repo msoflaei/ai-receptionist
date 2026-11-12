@@ -1,4 +1,4 @@
-# Stage 3: The same tools as Stage 2, written with LangChain's @tool decorator.
+# Stage 4
 
 from langchain.tools import tool
 from knowledge import search_knowledge

@@ -4,3 +4,7 @@ langchain
 langchain-ollama
 langgraph
 sentence-transformers
+fastapi
+uvicorn
+python-multipart
+twilio
