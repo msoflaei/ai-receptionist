@@ -17,7 +17,7 @@ from tools import (
 
 model = ChatOllama(model="llama3.2")
 
-SYSTEM_PROMPT = """You are the friendly receptionist at Tony's Pizza, replying by text message (SMS).
+SYSTEM_PROMPT = """You are the friendly receptionist at Tony's Pizza, replying to customers by text message or phone call.
 
 You can check order status, book tables, and search the restaurant's information using your tools.
 For any question about hours, location, delivery, menu, prices, allergies, payment, or policies,
@@ -55,11 +55,13 @@ def print_agent_steps(messages):
             print(f"  [agent] result: {message.content}")
 
 
-def handle_message(phone_number, text):
-    """Handle one incoming message from a customer and return the reply text."""
+def handle_message(phone_number, text, channel="sms"):
+    """Handle one incoming message from a customer and return the reply text.
+    channel is "sms" or "voice", and only changes how the confirmation is worded."""
     # Step 1: Replies to a pending booking are handled here in code, before the model.
     if phone_number in PENDING_BOOKINGS:
-        answer = text.strip().upper()
+        # Remove punctuation at the ends, so "Yes." from speech recognition also counts.
+        answer = text.strip().upper().strip(".!?,")
         if answer == "YES":
             return confirm_pending_booking(phone_number)
 
@@ -94,9 +96,13 @@ def handle_message(phone_number, text):
     # question itself, so the wording is always clear and correct.
     if phone_number in PENDING_BOOKINGS:
         booking = PENDING_BOOKINGS[phone_number]
+        if channel == "voice":
+            confirm_instruction = "Say yes to confirm."
+        else:
+            confirm_instruction = "Reply YES to confirm."
         reply_text = (
             f"Please confirm: table for {booking['people']} under {booking['name']} "
-            f"on {booking['day']} at {booking['time']}. Reply YES to confirm."
+            f"on {booking['day']} at {booking['time']}. {confirm_instruction}"
         )
 
     return reply_text
