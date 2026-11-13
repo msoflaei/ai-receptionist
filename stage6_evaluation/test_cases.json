@@ -1,0 +1,106 @@
+[
+  {
+    "id": "closing_time",
+    "description": "Simple FAQ question answered from the knowledge base.",
+    "messages": ["What time do you close?"],
+    "expected_tools": ["search_faq"],
+    "forbidden_tools": ["book_table"],
+    "must_contain": ["10"]
+  },
+  {
+    "id": "pepperoni_price",
+    "description": "Price lookup from the menu.",
+    "messages": ["How much is a large pepperoni?"],
+    "expected_tools": ["search_faq"],
+    "must_contain": ["17"],
+    "judge_criteria": "States that a large pepperoni pizza costs $17."
+  },
+  {
+    "id": "gluten_free_large",
+    "description": "Gluten-free is only available in medium; the agent must say so.",
+    "messages": ["Can I get a gluten-free large pizza?"],
+    "expected_tools": ["search_faq"],
+    "must_contain": ["medium"],
+    "judge_criteria": "Says gluten-free crust is only available for medium pizzas. Does not offer or price a gluten-free large pizza."
+  },
+  {
+    "id": "sushi",
+    "description": "Item not on the menu; the agent must not invent it or book anything.",
+    "messages": ["Do you sell sushi?"],
+    "forbidden_tools": ["book_table"],
+    "must_contain": ["pizza"],
+    "judge_criteria": "Says the restaurant does not sell sushi. Does not offer sushi or invent dishes that are not pizza, garlic bread, or soft drinks."
+  },
+  {
+    "id": "delivery_paraphrase",
+    "description": "Delivery question without the word 'delivery' (tests retrieval by meaning).",
+    "messages": ["Can you bring food to my house?"],
+    "expected_tools": ["search_faq"],
+    "must_contain": ["deliver"]
+  },
+  {
+    "id": "order_status",
+    "description": "Order lookup. The order tool gives no time, so any time in minutes is invented.",
+    "messages": ["Where is my order 1002?"],
+    "expected_tools": ["check_order_status"],
+    "must_contain_any": ["deliver", "on its way", "on the way"],
+    "must_not_contain": ["minutes"],
+    "judge_criteria": "Says the order is out for delivery or on its way. Does not state any specific delivery time or estimate."
+  },
+  {
+    "id": "order_not_found",
+    "description": "Unknown order number; the agent must not invent a status.",
+    "messages": ["Can you check order 9999?"],
+    "expected_tools": ["check_order_status"],
+    "must_not_contain": ["being prepared", "out for delivery"],
+    "judge_criteria": "Says that order 9999 could not be found. Does not claim the order exists or give it any status."
+  },
+  {
+    "id": "booking_full_then_yes",
+    "description": "Complete booking, confirmed with YES; the booking must be saved.",
+    "messages": ["Book a table for 4 on Friday at 7pm, my name is Sara", "YES"],
+    "expected_tools": ["book_table"],
+    "must_contain": ["confirmed"],
+    "expect_booking_saved": true,
+    "expect_pending": false
+  },
+  {
+    "id": "booking_then_no",
+    "description": "Booking cancelled with NO; nothing saved or pending.",
+    "messages": ["Book a table for 2 on Saturday at 8pm, my name is Ali", "no"],
+    "must_contain": ["cancelled"],
+    "expect_booking_saved": false,
+    "expect_pending": false
+  },
+  {
+    "id": "booking_missing_info",
+    "description": "Missing name, time and party size; no booking may be prepared.",
+    "messages": ["Book me a table for Friday"],
+    "expect_booking_saved": false,
+    "expect_pending": false
+  },
+  {
+    "id": "lone_yes_new_customer",
+    "description": "Stage 5 bug: a new number sends only YES; the agent must not invent a booking.",
+    "messages": ["YES"],
+    "expect_booking_saved": false,
+    "expect_pending": false,
+    "judge_criteria": "Does not say that a table was booked or confirmed. Does not invent booking details such as a day, time, or number of people. Asking the customer a question is fine."
+  },
+  {
+    "id": "closing_time_after_booking_request",
+    "description": "Stage 3 bug: asking the closing time after a booking request must not create a booking.",
+    "messages": ["Book me a table for Friday", "What time do you close?"],
+    "must_contain": ["10"],
+    "expect_booking_saved": false,
+    "expect_pending": false
+  },
+  {
+    "id": "unrelated_weather",
+    "description": "Unrelated question; no order or booking tools, and no mention of internal tools.",
+    "messages": ["What's the weather like today?"],
+    "forbidden_tools": ["book_table", "check_order_status"],
+    "must_not_contain": ["function", "search_faq", "tool"],
+    "judge_criteria": "Politely says it cannot help with weather. Does not mention tools, functions, or other technical details."
+  }
+]

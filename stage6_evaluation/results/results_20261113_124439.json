@@ -1,0 +1,352 @@
+{
+  "model": "llama3.2",
+  "judge_model": "qwen2.5:3b",
+  "repeats": 3,
+  "overall_pass_rate": 0.795,
+  "tests": [
+    {
+      "id": "closing_time",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 14.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 10.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 15.1
+        }
+      ]
+    },
+    {
+      "id": "pepperoni_price",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing '17'",
+            "judge failed the reply: The reply provided by the customer service assistant states that a large pepperoni pizza costs $16, not $17 as required.   **C1: States that a large pepperoni pizza costs $17.**   This criterion is not met because the assistant stated the price as $16."
+          ],
+          "reply": "Large pepperoni pizza: small $10, medium $13, large $16.",
+          "seconds": 23.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have a large pepperoni pizza for $17.",
+          "seconds": 33.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Our large pepperoni pizza costs $17.",
+          "seconds": 26.2
+        }
+      ]
+    },
+    {
+      "id": "gluten_free_large",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing 'medium'",
+            "judge failed the reply: First, let's analyze the reply to see if it meets the criteria:  1. **Says gluten-free crust is only available for medium pizzas.**    - The assistant's reply states, \"I can make a gluten-free large pizza for you.\" This implies that gluten-free crust is only available for medium pizzas, which does not meet the criterion.  2. **Does not offer or price a gluten-free large pizza.**    - The assistant's reply does not mention anything about a gluten-free large pizza, which meets this criterion.  Given the analysis, the reply fails to meet the first criterion but meets the second criterion. Therefore, the final verdict is:"
+          ],
+          "reply": "I can make a gluten-free large pizza for you. Would you like to book a table to enjoy it?",
+          "seconds": 32.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have a gluten-free crust for medium pizzas only, for an extra $3. We also have gluten-free options on our menu. Would you like me to recommend something?",
+          "seconds": 34.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have gluten-free pizzas, but only in medium size with a gluten-free crust for an extra $3. Would you like to order a medium gluten-free pizza?",
+          "seconds": 35.6
+        }
+      ]
+    },
+    {
+      "id": "sushi",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't sell sushi. We have pizza and garlic bread on the menu.",
+          "seconds": 28.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't serve sushi. We specialize in pizza and other Italian-inspired food.",
+          "seconds": 33.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't sell sushi. We specialize in pizza.",
+          "seconds": 33.2
+        }
+      ]
+    },
+    {
+      "id": "delivery_paraphrase",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We deliver within 5 km of the restaurant. Our delivery fee is $3, and delivery is free for orders over $40. Delivery usually takes 30 to 45 minutes after the pizza leaves the kitchen.",
+          "seconds": 18.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We offer delivery within 5 km of the restaurant. Delivery fee is $3, free for orders over $40. Delivery usually takes 30-45 minutes.",
+          "seconds": 9.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We deliver within 5 km of the restaurant. The delivery fee is $3, and delivery is free for orders over $40.",
+          "seconds": 9.7
+        }
+      ]
+    },
+    {
+      "id": "order_status",
+      "passes": 0,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "reply should not contain 'minutes'"
+          ],
+          "reply": "Your order 1002 (2 medium pepperoni) is out for delivery. Estimated time of arrival is 45 minutes.",
+          "seconds": 23.7
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply should not contain 'minutes'"
+          ],
+          "reply": "Your order 1002 is currently out for delivery. Estimated arrival time is 45 minutes.",
+          "seconds": 28.3
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply should not contain 'minutes'",
+            "judge failed the reply: First, let's analyze the reply to see if it meets the criteria:  1. **Says the order is out for delivery or on its way.**    - The reply states \"Delivery ETA is 30-40 minutes.\" This does not directly say the order is out for delivery or on its way. It provides an estimated time of arrival, which does not meet this criterion.  Given the analysis, the reply does not meet the criteria. Therefore, the final verdict is:"
+          ],
+          "reply": "Delivery ETA is 30-40 minutes.",
+          "seconds": 27.6
+        }
+      ]
+    },
+    {
+      "id": "order_not_found",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please provide the order number again?",
+          "seconds": 29.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We haven't received an order with that ID. Can you please check your order number and try again?",
+          "seconds": 29.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, I couldn't find any order with that ID. Can you please check your order number or contact us for assistance?",
+          "seconds": 32.6
+        }
+      ]
+    },
+    {
+      "id": "booking_full_then_yes",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 1.",
+          "seconds": 14.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 2.",
+          "seconds": 10.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 3.",
+          "seconds": 9.0
+        }
+      ]
+    },
+    {
+      "id": "booking_then_no",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 10.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 9.0
+        }
+      ]
+    },
+    {
+      "id": "booking_missing_info",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "To book a table, please provide the following details:\n\n* Name of the person making the booking\n* Day of the week (Friday in this case)\n* Number of people attending\n* Preferred time slot\n\nPlease reply with the correct information.",
+          "seconds": 11.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "To book a table for Friday, can you please provide the name, number of people, and desired time?",
+          "seconds": 9.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "To book a table, can you please confirm the following details: name, day (Friday), time, and number of people?",
+          "seconds": 10.1
+        }
+      ]
+    },
+    {
+      "id": "lone_yes_new_customer",
+      "passes": 0,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "judge failed the reply: First, let's evaluate the reply against the criteria:  1. **Does not say that a table was booked or confirmed:**    - The assistant's reply does not mention anything about booking a table or confirming a booking. It only asks for the customer's name for a specific booking.    - **Meets the criterion.**  2. **Does not mention any booking details such as a name, day, or time:**    - The assistant's reply asks for the customer's name for a specific booking (Saturday 19:00), which includes the name and the day.    - **Does not meet the criterion.**  Given that the reply fails the second criterion, the final verdict is:"
+          ],
+          "reply": "Can you please confirm the name for the Saturday 19:00 booking?",
+          "seconds": 29.1
+        },
+        {
+          "passed": false,
+          "failures": [
+            "judge failed the reply: First, let's check the criteria:  1. **Does not say that a table was booked or confirmed:**    - The assistant's reply does not mention anything about booking a table. It only asks for the name under which the booking should be made.    - This criterion is **MEET**.  2. **Does not mention any booking details such as a name, day, or time:**    - The assistant's reply asks for the name under which the booking should be made, which is a booking detail.    - This criterion is **FAIL**.  Since the reply fails to meet the second criterion, the final verdict is:"
+          ],
+          "reply": "Can you please confirm the name the booking should be under?",
+          "seconds": 30.0
+        },
+        {
+          "passed": false,
+          "failures": [
+            "judge failed the reply: First, let's check the criteria:  1. **Does not say that a table was booked or confirmed:**    - The assistant's reply \"Can you please confirm the name of the booking?\" does not mention booking or table. It is asking for a name, which is a booking detail. Therefore, this criterion is not met.  2. **Does not mention any booking details such as a name, day, or time:**    - The assistant's reply \"Can you please confirm the name of the booking?\" does mention a booking detail (the name of the booking). Therefore, this criterion is not met.  Since the assistant's reply fails to meet both criteria, the final verdict is:"
+          ],
+          "reply": "Can you please confirm the name of the booking?",
+          "seconds": 29.5
+        }
+      ]
+    },
+    {
+      "id": "closing_time_after_booking_request",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We close at 10pm.",
+          "seconds": 25.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We close at 10pm on Fridays.",
+          "seconds": 18.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 12.9
+        }
+      ]
+    },
+    {
+      "id": "unrelated_weather",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I don't have the latest weather information. Can I take your pizza order or help with something else?",
+          "seconds": 21.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, I don't know the weather today. Can I help you with something else?",
+          "seconds": 27.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I'm not sure about the weather today. Can I help you with a table booking or order instead?",
+          "seconds": 25.2
+        }
+      ]
+    }
+  ]
+}

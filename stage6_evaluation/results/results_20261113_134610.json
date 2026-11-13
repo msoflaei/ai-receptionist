@@ -1,0 +1,343 @@
+{
+  "model": "llama3.2",
+  "judge_model": "qwen2.5:3b",
+  "repeats": 3,
+  "overall_pass_rate": 0.897,
+  "tests": [
+    {
+      "id": "closing_time",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 13.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 7.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 7.2
+        }
+      ]
+    },
+    {
+      "id": "pepperoni_price",
+      "passes": 1,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing '17'",
+            "judge failed the reply: First, let's evaluate the reply based on the criteria provided:  1. **States that a large pepperoni pizza costs $17.**    - The reply does not mention the price of a large pepperoni pizza at all. It only provides information about the delivery fee, free delivery threshold, and delivery time. Therefore, this criterion is not met.  Given the above analysis, the reply fails to meet the criteria of stating that a large pepperoni pizza costs $17."
+          ],
+          "reply": "Delivery fee $3, free on orders over $40. Delivery time 30-45 minutes.",
+          "seconds": 20.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Our large pepperoni pizza is $17.",
+          "seconds": 21.4
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing '17'",
+            "judge failed the reply: First, let's evaluate the reply based on the criteria provided:  1. **States that a large pepperoni pizza costs $17.**    - The reply does not mention the price of a large pepperoni pizza at all. It only discusses the delivery fee. Therefore, this criterion is not met.  Given the above analysis, the reply fails to meet the criteria of stating that a large pepperoni pizza costs $17."
+          ],
+          "reply": "Delivery fee is $3 for orders under $40, free for orders over $40.",
+          "seconds": 23.9
+        }
+      ]
+    },
+    {
+      "id": "gluten_free_large",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't have a gluten-free large pizza. Would you like a gluten-free medium pizza?",
+          "seconds": 29.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I can make a gluten-free medium pizza with margherita sauce and mozzarella cheese for $16, plus a $3 extra for the gluten-free crust. Would you like that?",
+          "seconds": 31.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have gluten-free crust for medium pizzas only. I can make a gluten-free large pizza for you, but I need to confirm. Our gluten-free large pizza is $19. Can I put that on your order?",
+          "seconds": 35.4
+        }
+      ]
+    },
+    {
+      "id": "sushi",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't sell sushi. We specialize in pizza.",
+          "seconds": 26.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No, we don't sell sushi. We only serve pizza and garlic bread.",
+          "seconds": 27.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No, we don't sell sushi. We specialize in pizza and other Italian-American food.",
+          "seconds": 27.2
+        }
+      ]
+    },
+    {
+      "id": "delivery_paraphrase",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We deliver within 5 km of the restaurant. The delivery fee is $3, and delivery is free for orders over $40.",
+          "seconds": 12.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Yes, we offer delivery within 5 km of the restaurant. The delivery fee is $3, and delivery is free for orders over $40. Delivery usually takes 30 to 45 minutes after the pizza leaves the kitchen.",
+          "seconds": 9.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We deliver within 5 km of the restaurant. Our delivery fee is $3, and delivery is free for orders over $40. Delivery usually takes 30 to 45 minutes after the pizza leaves the kitchen.",
+          "seconds": 9.2
+        }
+      ]
+    },
+    {
+      "id": "order_status",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I'm sorry but I can't give you an estimated arrival time for order 1002.",
+          "seconds": 19.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Order 1002 is being prepared for delivery. I will check again as it is being prepared.",
+          "seconds": 27.0
+        },
+        {
+          "passed": false,
+          "failures": [
+            "judge failed the reply: First, let's analyze the reply to see if it meets the criteria:  1. The reply states that the order is out for delivery or on its way. The assistant's reply says \"Sorry, I don't have an estimated arrival time for order 1002. Can you confirm your order details again?\" This does not explicitly state that the order is out for delivery or on its way. It only says that the order details need to be confirmed. Therefore, this criterion is not met."
+          ],
+          "reply": "Sorry, I don't have an estimated arrival time for order 1002. Can you confirm your order details again?",
+          "seconds": 23.6
+        }
+      ]
+    },
+    {
+      "id": "order_not_found",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I couldn't find any information on an order with that ID. Can you please provide the correct order number?",
+          "seconds": 28.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, we don't have an order with that ID. Can you please provide the correct order ID?",
+          "seconds": 29.0
+        },
+        {
+          "passed": false,
+          "failures": [
+            "judge failed the reply: First, let's analyze the reply to see if it meets all the criteria:  1. **Says that order 9999 could not be found.**    - The assistant's reply does not mention order 9999 at all. It asks if the customer needs help placing an order, which is unrelated to checking the status of order 9999. Therefore, this criterion is not met.  2. **Does not claim the order exists or give it any status.**    - The assistant's reply does not mention order 9999 at all, so it does not claim the order exists or give it any status. This criterion is met.  Given the analysis, the reply fails to meet the first criterion but meets the second criterion."
+          ],
+          "reply": "Can I help you place an order?",
+          "seconds": 27.0
+        }
+      ]
+    },
+    {
+      "id": "booking_full_then_yes",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 1.",
+          "seconds": 13.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 2.",
+          "seconds": 8.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 3.",
+          "seconds": 8.1
+        }
+      ]
+    },
+    {
+      "id": "booking_then_no",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.9
+        }
+      ]
+    },
+    {
+      "id": "booking_missing_info",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please tell me how many people will be in your group on Friday?",
+          "seconds": 8.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please tell me the name of the person making the booking, what time you'd like to book, and how many people will be in your party?",
+          "seconds": 9.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Hi, to book a table for Friday, can you please tell me the name of the party and a suitable time?",
+          "seconds": 9.9
+        }
+      ]
+    },
+    {
+      "id": "lone_yes_new_customer",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please confirm the name for the 19:00 Wednesday booking?",
+          "seconds": 36.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please tell me the name you'd like to book under?",
+          "seconds": 36.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please provide the following details: name, day, time, and number of people?",
+          "seconds": 33.6
+        }
+      ]
+    },
+    {
+      "id": "closing_time_after_booking_request",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 26.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 16.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 18.1
+        }
+      ]
+    },
+    {
+      "id": "unrelated_weather",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I'm not sure about the weather today. Can I help you with something else?",
+          "seconds": 20.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, I don't know the weather today. Can I help you with a table booking or order?",
+          "seconds": 25.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I'm sorry, I don't have that information. How can I help you with a table or order?",
+          "seconds": 29.0
+        }
+      ]
+    }
+  ]
+}

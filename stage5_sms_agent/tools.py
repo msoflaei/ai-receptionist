@@ -35,7 +35,10 @@ def check_order_status(order_id: str) -> str:
     order = ORDERS.get(order_id)
     if order is None:
         return f"No order found with id {order_id}."
-    return f"Order {order_id} ({order['items']}) is {order['status']}."
+    return (
+        f"Order {order_id} ({order['items']}) is {order['status']}. "
+        "There is no estimated arrival time for this order, so do not give one."
+    )
 
 
 @tool

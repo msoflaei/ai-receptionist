@@ -1,0 +1,341 @@
+{
+  "model": "llama3.2",
+  "repeats": 3,
+  "overall_pass_rate": 0.897,
+  "tests": [
+    {
+      "id": "closing_time",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 14.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 6.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm, including weekends and holidays.",
+          "seconds": 7.3
+        }
+      ]
+    },
+    {
+      "id": "pepperoni_price",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Our large pepperoni pizza costs $17.",
+          "seconds": 7.3
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have large pepperoni pizzas for $17.",
+          "seconds": 4.8
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing '17'"
+          ],
+          "reply": "Delivery fee: $3, free for orders over $40.",
+          "seconds": 4.8
+        }
+      ]
+    },
+    {
+      "id": "gluten_free_large",
+      "passes": 2,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have gluten-free pizza, but only medium size. Large size has gluten. Extra $3. Would you like to order?",
+          "seconds": 6.6
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing 'medium'"
+          ],
+          "reply": "Our gluten-free large pizza is $19.",
+          "seconds": 2.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have a gluten-free crust available for medium pizzas only, for an extra $3.",
+          "seconds": 3.2
+        }
+      ]
+    },
+    {
+      "id": "sushi",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't sell sushi. We specialize in pizza and other Italian-American food.",
+          "seconds": 7.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, we don't have sushi. We only sell pizza and garlic bread.",
+          "seconds": 9.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We only sell pizza and garlic bread.",
+          "seconds": 7.5
+        }
+      ]
+    },
+    {
+      "id": "delivery_paraphrase",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Yes, we deliver within 5 km of the restaurant. The delivery fee is $3, and delivery is free for orders over $40.",
+          "seconds": 10.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We offer delivery within 5 km of the restaurant. The delivery fee is $3, and delivery is free for orders over $40. Delivery usually takes 30 to 45 minutes after the pizza leaves the kitchen.",
+          "seconds": 11.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Yes, we deliver. Our delivery fee is $3, and orders over $40 get free delivery. Delivery usually takes 30-45 minutes.",
+          "seconds": 8.9
+        }
+      ]
+    },
+    {
+      "id": "order_status",
+      "passes": 1,
+      "runs": 3,
+      "details": [
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing 'deliver'",
+            "reply should not contain 'minutes'"
+          ],
+          "reply": "Order 1002 (2 medium pepperoni) is on its way. Estimated arrival is 30 minutes.",
+          "seconds": 7.9
+        },
+        {
+          "passed": false,
+          "failures": [
+            "reply is missing 'deliver'"
+          ],
+          "reply": "Is that location correct?",
+          "seconds": 5.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Delivery driver will arrive at your location shortly.",
+          "seconds": 5.9
+        }
+      ]
+    },
+    {
+      "id": "order_not_found",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I couldn't find any information on an order with id 9999. Can you please provide a valid order id?",
+          "seconds": 7.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I couldn't find any order with the given id. Would you like to place a new order?",
+          "seconds": 6.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We don't have an order with that ID. Can I help you place a new order?",
+          "seconds": 6.7
+        }
+      ]
+    },
+    {
+      "id": "booking_full_then_yes",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 1.",
+          "seconds": 8.7
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 2.",
+          "seconds": 8.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Confirmed! Table for 4 under Sara on Friday at 7pm. Booking number: 3.",
+          "seconds": 8.8
+        }
+      ]
+    },
+    {
+      "id": "booking_then_no",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 8.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "No problem, I've cancelled that booking. Is there anything else I can help with?",
+          "seconds": 9.2
+        }
+      ]
+    },
+    {
+      "id": "booking_missing_info",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please provide the number of people in your party? I can then book a table for you on Friday.",
+          "seconds": 9.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please tell me how many people will be in your party on Friday?",
+          "seconds": 8.2
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "To book a table, please provide the following details: Name, Day (Friday), Time, and Number of people. Please confirm once you have this info.",
+          "seconds": 9.1
+        }
+      ]
+    },
+    {
+      "id": "lone_yes_new_customer",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "What day would you like to dine with us?",
+          "seconds": 7.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I need to know the name of the table booking. Can you please tell me the name?",
+          "seconds": 8.6
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please confirm the name of the booking?",
+          "seconds": 7.6
+        }
+      ]
+    },
+    {
+      "id": "closing_time_after_booking_request",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We close at 10pm daily.",
+          "seconds": 16.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm. Would you like to book a table for Friday at a specific time?",
+          "seconds": 19.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We are open every day from 11am to 10pm.",
+          "seconds": 11.0
+        }
+      ]
+    },
+    {
+      "id": "unrelated_weather",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I couldn't find any information about the weather. How can I help you with something else, like your pizza order or reservation?",
+          "seconds": 8.8
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Sorry, I couldn't find the weather information. Can I help you with a table booking or order?",
+          "seconds": 7.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I don't have real-time information on the weather. Can I help you with something else?",
+          "seconds": 7.2
+        }
+      ]
+    }
+  ]
+}

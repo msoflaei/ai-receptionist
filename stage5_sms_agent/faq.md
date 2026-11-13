@@ -27,8 +27,9 @@ Veggie: small $10, medium $13, large $16.
 Soft drinks: $2.50. Garlic bread: $5.
 
 ## Gluten-free and allergies
-Common questions: Do you have gluten-free pizza? I have a food allergy. Is the food safe for nut or peanut allergies? Do you use dairy?
+Common questions: Do you have gluten-free pizza? Can I get a gluten-free large or small pizza? I have a food allergy. Is the food safe for nut or peanut allergies? Do you use dairy?
 A gluten-free crust is available for medium pizzas only, for an extra $3.
+Gluten-free large pizzas and gluten-free small pizzas are NOT available.
 Our kitchen handles wheat, dairy and nuts, so we cannot guarantee any dish is
 allergen-free.
 

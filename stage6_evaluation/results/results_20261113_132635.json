@@ -1,0 +1,33 @@
+{
+  "model": "llama3.2",
+  "judge_model": "qwen2.5:3b",
+  "repeats": 3,
+  "overall_pass_rate": 1.0,
+  "tests": [
+    {
+      "id": "gluten_free_large",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Our gluten-free crust is only available on medium pizzas, and our gluten-free small pizzas are not available. I can make a medium gluten-free pizza for you. Would you like pepperoni or veggie?",
+          "seconds": 31.1
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have gluten-free pizza crust available for medium pizzas only. Large pizzas and small gluten-free pizzas are not available. Can I help with a size or topping for a medium gluten-free pizza?",
+          "seconds": 28.5
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "We have a gluten-free crust available for medium pizzas only, for an extra $3.",
+          "seconds": 25.7
+        }
+      ]
+    }
+  ]
+}

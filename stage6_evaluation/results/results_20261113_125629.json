@@ -1,0 +1,58 @@
+{
+  "model": "llama3.2",
+  "judge_model": "qwen2.5:3b",
+  "repeats": 3,
+  "overall_pass_rate": 1.0,
+  "tests": [
+    {
+      "id": "order_status",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Order 1002 is out for delivery. Estimated arrival time will be given when the order is placed.",
+          "seconds": 25.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Order 1002 is out for delivery. Estimated arrival time is unknown.",
+          "seconds": 29.4
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Your order 1002 is currently being prepared for delivery. I don't have an estimated arrival time for you.",
+          "seconds": 42.8
+        }
+      ]
+    },
+    {
+      "id": "lone_yes_new_customer",
+      "passes": 3,
+      "runs": 3,
+      "details": [
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "I need the name the booking should be under. Can you please tell me?",
+          "seconds": 35.0
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please confirm the name for the 19:30 Wednesday booking?",
+          "seconds": 30.9
+        },
+        {
+          "passed": true,
+          "failures": [],
+          "reply": "Can you please confirm the time you'd like to book for Thursday?",
+          "seconds": 29.2
+        }
+      ]
+    }
+  ]
+}
