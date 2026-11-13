@@ -1,0 +1,63 @@
+{
+  "traces": [],
+  "train": [],
+  "demos": [
+    {
+      "augmented": true,
+      "message": "Thanks, bye!",
+      "intent": "other"
+    },
+    {
+      "augmented": true,
+      "message": "Book a table for 4 on Friday at 7pm",
+      "intent": "booking"
+    },
+    {
+      "augmented": true,
+      "message": "Do you take credit cards?",
+      "intent": "restaurant_info"
+    },
+    {
+      "augmented": true,
+      "message": "Is my food on its way?",
+      "intent": "order_status"
+    },
+    {
+      "message": "We want to come in Saturday evening, can you save us a spot?",
+      "intent": "booking"
+    },
+    {
+      "message": "I'd like to reserve a table for two",
+      "intent": "booking"
+    },
+    {
+      "message": "Who won the hockey game last night?",
+      "intent": "other"
+    },
+    {
+      "message": "I ordered an hour ago and nothing has arrived",
+      "intent": "order_status"
+    }
+  ],
+  "signature": {
+    "instructions": "Classify what a customer wants from a pizza restaurant.",
+    "fields": [
+      {
+        "prefix": "Message:",
+        "description": "${message}"
+      },
+      {
+        "prefix": "Intent:",
+        "description": "order_status: questions about an existing order. booking: wanting to reserve a table. restaurant_info: questions about the restaurant, such as hours, holidays, location, parking, menu, prices, delivery, allergies, payment, or group sizes. other: anything unrelated to the restaurant, greetings, thanks, or asking for a person."
+      }
+    ]
+  },
+  "lm": null,
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.5.0",
+      "cloudpickle": "3.1"
+    }
+  }
+}

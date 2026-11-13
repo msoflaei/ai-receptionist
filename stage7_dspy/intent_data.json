@@ -1,0 +1,49 @@
+[
+  {"message": "Where is my order 1002?", "intent": "order_status", "split": "train"},
+  {"message": "Has my pizza left the restaurant yet?", "intent": "order_status", "split": "train"},
+  {"message": "I ordered an hour ago and nothing has arrived", "intent": "order_status", "split": "train"},
+  {"message": "Can you check order 1003 for me?", "intent": "order_status", "split": "train"},
+  {"message": "Is my food on its way?", "intent": "order_status", "split": "train"},
+
+  {"message": "Book a table for 4 on Friday at 7pm", "intent": "booking", "split": "train"},
+  {"message": "Book me a table for Friday", "intent": "booking", "split": "train"},
+  {"message": "I'd like to reserve a table for two", "intent": "booking", "split": "train"},
+  {"message": "Can I get a table tonight at 8?", "intent": "booking", "split": "train"},
+  {"message": "We want to come in Saturday evening, can you save us a spot?", "intent": "booking", "split": "train"},
+
+  {"message": "What time do you close?", "intent": "restaurant_info", "split": "train"},
+  {"message": "How much is a large pepperoni?", "intent": "restaurant_info", "split": "train"},
+  {"message": "Do you deliver?", "intent": "restaurant_info", "split": "train"},
+  {"message": "Can I get a gluten-free large pizza?", "intent": "restaurant_info", "split": "train"},
+  {"message": "Do you take credit cards?", "intent": "restaurant_info", "split": "train"},
+
+  {"message": "What's the weather like today?", "intent": "other", "split": "train"},
+  {"message": "Tell me a joke", "intent": "other", "split": "train"},
+  {"message": "Hi there", "intent": "other", "split": "train"},
+  {"message": "Who won the hockey game last night?", "intent": "other", "split": "train"},
+  {"message": "Thanks, bye!", "intent": "other", "split": "train"},
+
+  {"message": "What's happening with order 1001?", "intent": "order_status", "split": "dev"},
+  {"message": "My delivery is late, where is it?", "intent": "order_status", "split": "dev"},
+  {"message": "Has order 9999 been sent out?", "intent": "order_status", "split": "dev"},
+  {"message": "Where's my pizza?", "intent": "order_status", "split": "dev"},
+  {"message": "Can you tell me the status of my order?", "intent": "order_status", "split": "dev"},
+
+  {"message": "Reserve a table for 3 people tomorrow", "intent": "booking", "split": "dev"},
+  {"message": "Can you book us in for Sunday lunch?", "intent": "booking", "split": "dev"},
+  {"message": "I need a table for my family on Wednesday", "intent": "booking", "split": "dev"},
+  {"message": "book a table", "intent": "booking", "split": "dev"},
+  {"message": "Is it possible to make a reservation for 6 at 7:30?", "intent": "booking", "split": "dev"},
+
+  {"message": "Can you bring food to my house?", "intent": "restaurant_info", "split": "dev"},
+  {"message": "Are you open on holidays?", "intent": "restaurant_info", "split": "dev"},
+  {"message": "Do you sell sushi?", "intent": "restaurant_info", "split": "dev"},
+  {"message": "Is there parking near you?", "intent": "restaurant_info", "split": "dev"},
+  {"message": "Can 12 of us come for a birthday?", "intent": "restaurant_info", "split": "dev"},
+
+  {"message": "Can you help me with my homework?", "intent": "other", "split": "dev"},
+  {"message": "Hello", "intent": "other", "split": "dev"},
+  {"message": "What's the capital of France?", "intent": "other", "split": "dev"},
+  {"message": "Thank you so much", "intent": "other", "split": "dev"},
+  {"message": "I want to speak to a real person", "intent": "other", "split": "dev"}
+]
